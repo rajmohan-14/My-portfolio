@@ -1,15 +1,15 @@
-import { Oswald, Poppins, Share_Tech_Mono } from 'next/font/google'
+// System font stacks - no external font loading needed
+// These exports maintain backward compatibility with old components
 
-export const poppins = Poppins({
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap'
-})
-export const oswald = Oswald({ subsets: ['latin'], display: 'swap' })
-export const code = Share_Tech_Mono({
-  weight: ['400'],
-  variable: '--font-code',
-  subsets: ['latin'],
-  display: 'swap'
-})
+const dummyFont = {
+  className: '',
+  variable: '',
+  style: { fontFamily: 'system-ui, sans-serif' },
+}
+
+export const inter = dummyFont
+export const jetbrainsMono = dummyFont
+export const poppins = dummyFont
+export const oswald = dummyFont
+export const shareTechMono = dummyFont
+export const code = dummyFont

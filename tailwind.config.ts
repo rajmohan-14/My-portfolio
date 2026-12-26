@@ -1,31 +1,88 @@
-// import { AspectUITheme } from 'aspect-ui/AspectUITheme'
+import type { Config } from 'tailwindcss'
 
-// const colorsPalette = {
-//   ...colors,
-//   headingText: '#23303c',
-//   headingDarkText: '#fdfdfd',
-//   normalText: '#7f8797',
-//   normalDarkText: '#bababa',
-//   primaryColor: '#00c26c'
-// }
-const config = {
+const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}'
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        headingText: '#23303c',
-        headingDarkText: '#fdfdfd',
-        normalText: '#7f8797',
-        normalDarkText: '#bababa',
-        primaryColor: '#00c26c'
-      }
-    }
+        bg: {
+          primary: '#09090b',
+          secondary: '#111113',
+          card: '#16161a',
+          elevated: '#1c1c21',
+        },
+        border: {
+          subtle: '#27272a',
+          DEFAULT: '#3f3f46',
+        },
+        text: {
+          primary: '#fafafa',
+          secondary: '#a1a1aa',
+          muted: '#71717a',
+        },
+        accent: {
+          DEFAULT: '#818cf8',
+          light: '#a5b4fc',
+          dark: '#6366f1',
+          glow: 'rgba(129, 140, 248, 0.15)',
+        },
+        emerald: {
+          accent: '#34d399',
+        },
+      },
+      fontFamily: {
+        sans: [
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'Helvetica Neue',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: [
+          'JetBrains Mono',
+          'Fira Code',
+          'SF Mono',
+          'Cascadia Code',
+          'Consolas',
+          'monospace',
+        ],
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'accent-gradient': 'linear-gradient(135deg, #818cf8, #34d399)',
+        'accent-gradient-text': 'linear-gradient(135deg, #a5b4fc, #6ee7b7)',
+        'hero-glow': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(129, 140, 248, 0.12), transparent)',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.6s ease-out forwards',
+        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'float': 'float 6s ease-in-out infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 }
-// export default AspectUITheme(config)
+
 export default config
