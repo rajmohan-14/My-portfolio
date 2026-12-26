@@ -1,5 +1,5 @@
 const config = {
-  siteUrl: 'https://nafisbd.com', // Replace with your domain
+  siteUrl: 'https://rajmohan14.vercel.app',
   generateRobotsTxt: true // Generate a robots.txt file
 }
 

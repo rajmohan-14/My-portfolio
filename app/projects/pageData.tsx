@@ -6,7 +6,7 @@ import data from '@/public/project-data.json'
 import { motion, useAnimation, useInView } from 'framer-motion'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
-import { poppins } from '../fonts'
+// font import removed - using system fonts
 
 const PageData = () => {
   // const [getData, setGetData] = useState<Project[]>(data)
@@ -81,17 +81,17 @@ const PageData = () => {
                 </div>
                 <a href={project.redirect ? project.redirect_url : `/projects/${project.slug}`} className='absolute inset-0'></a>
                 <h4
-                  className={`px-4 pt-4 text-lg grid-rows-subgrid font-bold text-headingText dark:text-headingDarkText h-max ${poppins.className}`}
+                  className={`px-4 pt-4 text-lg grid-rows-subgrid font-bold text-headingText dark:text-headingDarkText h-max `}
                 >
                   {project.title}
                 </h4>
                 <p
-                  className={`px-4 py-4 text-sm font-light text-normalText dark:text-normalDarkText ${poppins.className}`}
+                  className={`px-4 py-4 text-sm font-light text-normalText dark:text-normalDarkText `}
                 >
                   {project.short_description}
                 </p>
                 <div
-                  className={`flex gap-2 px-4 text-xs font-extralight grid-rows-subgrid text-normalText dark:text-normalDarkText ${poppins.className}`}
+                  className={`flex gap-2 px-4 text-xs font-extralight grid-rows-subgrid text-normalText dark:text-normalDarkText `}
                 >
                   {project.tags.slice(0, 3).map((tag, i) => (
                     <span

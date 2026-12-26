@@ -1,40 +1,45 @@
-import Cursor from '@/components/Cursor'
-import { ChevronUpIcon } from '@heroicons/react/24/solid'
 import type { Metadata } from 'next'
-import { oswald } from './fonts'
 import './globals.css'
-import PageLoader from '@/components/PageLoader'
-import { NavbarWrapper } from '@/components/NavbarWrapper'
-import { BackToTop } from '@/components/aspect-ui'
 
 export const metadata: Metadata = {
-  title: 'Raj Mohan | Portfolio',
+  title: 'Raj Mohan | Backend Developer & AI Engineer',
   description:
-    'Aspiring Software Engineer passionate about building scalable applications, solving real-world problems, and continuously learning modern technologies in AI, web development. Final year IT student with hands-on experience in Django, WebSockets, Celery, Redis, RAG pipelines, and more.'
+    'Backend-focused Python developer building scalable APIs, real-time systems, and AI-powered applications with Django, FastAPI, and modern infrastructure. Final-year ISE student at SJBIT, Bengaluru.',
+  keywords: [
+    'Raj Mohan',
+    'Backend Developer',
+    'Python Developer',
+    'FastAPI',
+    'Django',
+    'AI Engineer',
+    'Software Engineer',
+    'Portfolio',
+  ],
+  authors: [{ name: 'Raj Mohan' }],
+  openGraph: {
+    title: 'Raj Mohan | Backend Developer & AI Engineer',
+    description:
+      'Backend-focused Python developer building scalable APIs, real-time systems, and AI-powered applications.',
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Raj Mohan | Backend Developer & AI Engineer',
+    description:
+      'Backend-focused Python developer building scalable APIs, real-time systems, and AI-powered applications.',
+  },
 }
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en'>
-      <body
-        className={`${oswald.className} bg-[#f1f6fb] dark:bg-[#262626] relative max-h-screen overflow-y-scroll`}
-      >
-        <PageLoader />
-        <Cursor />
-        <NavbarWrapper />
-
+    <html lang="en" className="dark">
+      <body className="font-sans antialiased">
         {children}
-
-        <BackToTop
-          className="p-2 border border-primaryColor bg-primaryColor bg-opacity-10
-          text-primaryColor backdrop-blur-xl"
-        >
-          <ChevronUpIcon className='w-6' />
-        </BackToTop>
       </body>
     </html>
   )
