@@ -1,7 +1,7 @@
 import SectionHeader from './SectionHeader'
 import AnimatedSection from './AnimatedSection'
 import Link from 'next/link'
-import { Mail, Github, Linkedin, FileText, ArrowUpRight } from 'lucide-react'
+import { Mail, Github, Linkedin, PenLine, FileText, ArrowUpRight } from 'lucide-react'
 
 const contactLinks = [
   {
@@ -21,6 +21,12 @@ const contactLinks = [
     label: 'GitHub',
     value: 'github.com/rajmohan-14',
     href: 'https://github.com/rajmohan-14',
+  },
+  {
+    icon: PenLine,
+    label: 'Medium',
+    value: 'medium.com/@rajmohan14k',
+    href: 'https://medium.com/@rajmohan14k',
   },
 ]
 

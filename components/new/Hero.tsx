@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowDown, Github, Linkedin, FileText, ExternalLink } from 'lucide-react'
+import { ArrowDown, Github, Linkedin, FileText, ExternalLink, PenLine } from 'lucide-react'
 
 export default function Hero() {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -117,6 +117,17 @@ export default function Hero() {
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
+                </Link>
+                <Link
+                  href="https://medium.com/@rajmohan14k"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-lg border border-border-subtle text-text-secondary
+                             hover:text-text-primary hover:border-accent/40 hover:bg-accent/5
+                             transition-all duration-200"
+                  aria-label="Medium"
+                >
+                  <PenLine className="w-5 h-5" />
                 </Link>
               </div>
             </div>
