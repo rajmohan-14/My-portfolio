@@ -3,8 +3,50 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme (default) */
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f4f5;
+    --bg-card: #ffffff;
+    --bg-elevated: #f4f4f5;
+    --border-subtle: #e4e4e7;
+    --border-default: #d4d4d8;
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #a1a1aa;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --grid-line: rgba(0, 0, 0, 0.04);
+    --noise-opacity: 0.03;
+    --scrollbar-track: #f4f4f5;
+    --scrollbar-thumb: #d4d4d8;
+    --scrollbar-hover: #a1a1aa;
+    --selection-bg: rgba(129, 140, 248, 0.2);
+  }
+
+  /* Dark theme */
+  .dark {
+    --bg-primary: #09090b;
+    --bg-secondary: #111113;
+    --bg-card: #16161a;
+    --bg-elevated: #1c1c21;
+    --border-subtle: #27272a;
+    --border-default: #3f3f46;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --glass-bg: rgba(22, 22, 26, 0.8);
+    --grid-line: rgba(255, 255, 255, 0.02);
+    --noise-opacity: 0.02;
+    --scrollbar-track: #09090b;
+    --scrollbar-thumb: #3f3f46;
+    --scrollbar-hover: #71717a;
+    --selection-bg: rgba(129, 140, 248, 0.3);
+  }
+
   * {
-    @apply border-border-subtle;
+    border-color: var(--border-subtle);
   }
 
   html {
@@ -14,11 +56,14 @@
   }
 
   body {
-    @apply bg-bg-primary text-text-secondary font-sans;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    @apply bg-accent/30 text-text-primary;
+    background-color: var(--selection-bg);
+    color: var(--text-primary);
   }
 
   ::-webkit-scrollbar {
@@ -26,14 +71,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-bg-primary;
+    background-color: var(--scrollbar-track);
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
-    &:hover {
-      @apply bg-text-muted;
-    }
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-hover);
   }
 }
 
@@ -43,11 +90,23 @@
   }
 
   .section-container {
-    @apply mx-auto max-w-6xl px-6 md:px-8;
+    @apply mx-auto max-w-6xl px-6 md:px-8 py-20 md:py-28;
   }
 
   .glass-card {
-    @apply bg-bg-card/80 backdrop-blur-sm border border-border-subtle rounded-xl;
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+  }
+
+  /* Light mode: cards get a subtle shadow instead of relying on border contrast */
+  :root .glass-card {
+    box-shadow: 0 1px 3px var(--shadow-color), 0 0 0 1px var(--border-subtle);
+  }
+
+  .dark .glass-card {
+    box-shadow: none;
   }
 
   .accent-glow {
@@ -55,20 +114,26 @@
   }
 
   .hover-lift {
-    @apply transition-all duration-300;
-    &:hover {
-      @apply -translate-y-1;
-      box-shadow: 0 8px 30px -12px rgba(129, 140, 248, 0.2);
-    }
+    transition: all 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px -12px rgba(129, 140, 248, 0.2);
   }
 
   .tech-badge {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
-           bg-accent/10 text-accent-light border border-accent/20
+           bg-accent/10 text-accent-dark border border-accent/20
            transition-colors duration-200;
-    &:hover {
-      @apply bg-accent/20;
-    }
+  }
+
+  .dark .tech-badge {
+    @apply text-accent-light;
+  }
+
+  .tech-badge:hover {
+    @apply bg-accent/20;
   }
 }
 
@@ -79,8 +144,8 @@
 
   .bg-grid {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 

@@ -77,7 +77,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-6 py-3 rounded-lg font-medium
-                         bg-accent text-bg-primary hover:bg-accent-light transition-all duration-200
+                         bg-accent text-white hover:bg-accent-light transition-all duration-200
                          shadow-lg shadow-accent/20 hover:shadow-accent/30"
             >
               <FileText className="w-5 h-5" />

@@ -6,23 +6,24 @@ const config: Config = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
         bg: {
-          primary: '#09090b',
-          secondary: '#111113',
-          card: '#16161a',
-          elevated: '#1c1c21',
+          primary: 'var(--bg-primary)',
+          secondary: 'var(--bg-secondary)',
+          card: 'var(--bg-card)',
+          elevated: 'var(--bg-elevated)',
         },
         border: {
-          subtle: '#27272a',
-          DEFAULT: '#3f3f46',
+          subtle: 'var(--border-subtle)',
+          DEFAULT: 'var(--border-default)',
         },
         text: {
-          primary: '#fafafa',
-          secondary: '#a1a1aa',
-          muted: '#71717a',
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
         },
         accent: {
           DEFAULT: '#818cf8',
