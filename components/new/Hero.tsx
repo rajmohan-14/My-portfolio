@@ -15,7 +15,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative z-0 min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background effects */}
       <div className="absolute inset-0 bg-hero-glow" />
