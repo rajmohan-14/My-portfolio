@@ -15,17 +15,15 @@ export default function Home() {
       <Navigation />
       <main className="w-full overflow-hidden">
         <Hero />
-        <div className="relative z-10 bg-bg-primary">
-          <About />
-          <Skills />
-          <Projects />
-          <OpenSource />
-          <Experience />
-          <Achievements />
-          <Contact />
-          <Footer />
-        </div>
+        <About />
+        <Skills />
+        <Projects />
+        <OpenSource />
+        <Experience />
+        <Achievements />
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }
