@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, FileText, Sun, Moon } from 'lucide-react'
-import { useTheme } from './ThemeProvider'
+import { Menu, X, FileText } from 'lucide-react'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -17,7 +16,6 @@ const navLinks = [
 ]
 
 export default function Navigation() {
-  const { theme, toggleTheme } = useTheme()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -88,26 +86,12 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="ml-2 p-2 rounded-lg text-text-secondary hover:text-text-primary
-                         hover:bg-bg-elevated transition-all duration-200"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </button>
-
             <Link
               href="/Raj-Mohan-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg
-                         bg-accent text-white hover:bg-accent-light transition-colors duration-200"
+              className="ml-3 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg
+                         bg-accent text-bg-primary hover:bg-accent-light transition-colors duration-200"
             >
               <FileText className="w-4 h-4" />
               Resume
@@ -145,33 +129,17 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <div className="flex items-center gap-2 mt-2 mx-4">
-              <button
-                onClick={toggleTheme}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-lg
-                           border border-border-subtle text-text-secondary hover:text-text-primary
-                           hover:bg-bg-elevated transition-all duration-200"
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? (
-                  <Sun className="w-4 h-4" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-                {theme === 'dark' ? 'Light' : 'Dark'}
-              </button>
-              <Link
-                href="/Raj-Mohan-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleNavClick}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-lg
-                           bg-accent text-white hover:bg-accent-light transition-colors duration-200"
-              >
-                <FileText className="w-4 h-4" />
-                Resume
-              </Link>
-            </div>
+            <Link
+              href="/Raj-Mohan-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleNavClick}
+              className="mt-2 mx-4 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-lg
+                         bg-accent text-bg-primary hover:bg-accent-light transition-colors duration-200"
+            >
+              <FileText className="w-4 h-4" />
+              Resume
+            </Link>
           </div>
         </div>
       </div>

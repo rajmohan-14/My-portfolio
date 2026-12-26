@@ -100,15 +100,15 @@ export default function OpenSource() {
         <div className="flex flex-wrap justify-center gap-6 mb-12">
           <div className="glass-card px-6 py-4 text-center">
             <div className="text-2xl font-bold text-accent">{mergedCount}</div>
-            <div className="text-sm text-text-muted">PRs Merged</div>
+            <div className="text-sm text-zinc-400">PRs Merged</div>
           </div>
           <div className="glass-card px-6 py-4 text-center">
             <div className="text-2xl font-bold text-emerald-400">{openCount}</div>
-            <div className="text-sm text-text-muted">PRs Open</div>
+            <div className="text-sm text-zinc-400">PRs Open</div>
           </div>
           <div className="glass-card px-6 py-4 text-center">
-            <div className="text-2xl font-bold text-text-primary">{contributions.length}</div>
-            <div className="text-sm text-text-muted">Projects</div>
+            <div className="text-2xl font-bold text-zinc-200">{contributions.length}</div>
+            <div className="text-sm text-zinc-400">Projects</div>
           </div>
         </div>
       </AnimatedSection>
@@ -122,12 +122,12 @@ export default function OpenSource() {
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-text-muted text-sm">{contrib.org} /</span>
+                    <span className="text-zinc-400 text-sm">{contrib.org} /</span>
                     <Link
                       href={contrib.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-lg font-semibold text-text-primary hover:text-accent transition-colors"
+                      className="text-lg font-semibold text-zinc-100 hover:text-accent transition-colors"
                     >
                       {contrib.repo}
                     </Link>
@@ -135,13 +135,13 @@ export default function OpenSource() {
                       href={contrib.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-text-muted hover:text-text-secondary transition-colors"
+                      className="text-zinc-500 hover:text-zinc-300 transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
                     </Link>
                   </div>
-                  <p className="text-sm text-text-secondary mb-3">{contrib.description}</p>
-                  <div className="flex items-center gap-4 text-xs text-text-muted">
+                  <p className="text-sm text-zinc-400 mb-3">{contrib.description}</p>
+                  <div className="flex items-center gap-4 text-xs text-zinc-500">
                     <span className="flex items-center gap-1">
                       <span
                         className={`w-2.5 h-2.5 rounded-full ${
@@ -163,7 +163,7 @@ export default function OpenSource() {
               </div>
 
               {/* PRs */}
-              <div className="border-t border-border-subtle pt-4 space-y-3">
+              <div className="border-t border-zinc-800 pt-4 space-y-3">
                 {contrib.prs.map((pr) => (
                   <Link
                     key={pr.number}
@@ -180,10 +180,10 @@ export default function OpenSource() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-sm text-text-secondary group-hover:text-accent transition-colors line-clamp-1">
+                      <span className="text-sm text-zinc-300 group-hover:text-accent transition-colors line-clamp-1">
                         {pr.title}
                       </span>
-                      <span className="text-xs text-text-muted ml-2">#{pr.number}</span>
+                      <span className="text-xs text-zinc-500 ml-2">#{pr.number}</span>
                     </div>
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${
@@ -209,7 +209,7 @@ export default function OpenSource() {
             href="https://github.com/rajmohan-14"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-accent transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-accent transition-colors"
           >
             <Github className="w-4 h-4" />
             View all activity on GitHub
