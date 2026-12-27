@@ -4,6 +4,7 @@ import { useState } from 'react'
 import SectionHeader from './SectionHeader'
 import AnimatedSection from './AnimatedSection'
 import { Github, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 interface Project {
@@ -16,6 +17,7 @@ interface Project {
   githubUrl: string
   liveUrl?: string
   featured?: boolean
+  screenshot?: string
 }
 
 const projects: Project[] = [
@@ -133,6 +135,7 @@ const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/rajmohan-14/event-booking',
     liveUrl: 'https://lumen-0tc4.onrender.com',
+    screenshot: '/projects/event-booking.jpg',
   },
 ]
 
@@ -148,6 +151,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       >
         {/* Header gradient bar */}
         <div className="h-1 bg-accent-gradient opacity-60 group-hover:opacity-100 transition-opacity" />
+
+        {/* Screenshot */}
+        {project.screenshot && (
+          <div className="relative w-full h-48 md:h-56 overflow-hidden border-b border-border-subtle/50">
+            <Image
+              src={project.screenshot}
+              alt={`${project.title} screenshot`}
+              fill
+              className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-bg-secondary/60 to-transparent" />
+          </div>
+        )}
 
         <div className="p-6 md:p-8">
           {/* Title row */}
