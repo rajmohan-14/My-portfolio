@@ -107,6 +107,7 @@ const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/rajmohan-14/exam-integrity-monitor',
     featured: true,
+    screenshot: '/projects/exam-monitor.jpg',
   },
   {
     title: 'Event Booking Platform',
