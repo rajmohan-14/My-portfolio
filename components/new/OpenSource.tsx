@@ -60,6 +60,28 @@ const contributions: Contribution[] = [
     language: 'TypeScript',
   },
   {
+    repo: 'hydradb-cli',
+    repoUrl: 'https://github.com/hydra-db/hydradb-cli',
+    org: 'hydra-db',
+    description: 'Agent-friendly command line interface for HydraDB memory, recall, and ingestion.',
+    prs: [
+      {
+        title: 'fix(config): refuse a blank database or collection in config set',
+        number: 101,
+        url: 'https://github.com/hydra-db/hydradb-cli/pull/101',
+        status: 'merged',
+      },
+      {
+        title: 'fix(recall): refuse an unknown --search-mode in recall keyword',
+        number: 104,
+        url: 'https://github.com/hydra-db/hydradb-cli/pull/104',
+        status: 'open',
+      },
+    ],
+    stars: '—',
+    language: 'Python',
+  },
+  {
     repo: 'unstract',
     repoUrl: 'https://github.com/Zipstack/unstract',
     org: 'Zipstack',
