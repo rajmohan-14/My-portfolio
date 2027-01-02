@@ -55,8 +55,8 @@ export default function Navigation() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-bg-primary/80 backdrop-blur-xl border-b border-border-subtle shadow-lg shadow-black/10'
+        isScrolled || isMobileOpen
+          ? 'bg-bg-primary/95 backdrop-blur-xl border-b border-border-subtle shadow-lg shadow-black/10'
           : 'bg-transparent'
       }`}
     >
