@@ -110,7 +110,8 @@ export default function OpenSource() {
   )
 
   return (
-    <section id="open-source" className="section-container">
+    <section id="open-source" className="py-24 md:py-32 overflow-hidden">
+      <div className="section-container">
       <SectionHeader
         label="Community"
         title="Open Source Contributions"
@@ -201,11 +202,11 @@ export default function OpenSource() {
                         <GitPullRequest className="w-4 h-4 text-emerald-400" />
                       )}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <span className="text-sm text-zinc-300 group-hover:text-accent transition-colors line-clamp-1">
+                    <div className="flex-1 min-w-0 overflow-hidden">
+                      <span className="text-sm text-zinc-300 group-hover:text-accent transition-colors line-clamp-1 break-all">
                         {pr.title}
                       </span>
-                      <span className="text-xs text-zinc-500 ml-2">#{pr.number}</span>
+                      <span className="text-xs text-zinc-500 ml-1 shrink-0">#{pr.number}</span>
                     </div>
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${
@@ -239,6 +240,7 @@ export default function OpenSource() {
           </Link>
         </div>
       </AnimatedSection>
+      </div>
     </section>
   )
 }
